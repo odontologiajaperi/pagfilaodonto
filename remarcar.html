@@ -3,681 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solicitar Remarcação - Odontologia Japeri</title>
+    <meta name="robots" content="noindex,follow">
+    <title>Remarcação pelo site desativada - Saúde Bucal de Japeri</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { color-scheme: light; }
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
             min-height: 100vh;
-            padding: 20px;
+            padding: 24px;
+            display: grid;
+            place-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #253248;
+            background: linear-gradient(135deg, #e8f1f8 0%, #eef7f2 100%);
         }
-        .container {
-            max-width: 700px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
-        .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 35px 30px;
+        main {
+            width: min(100%, 680px);
+            padding: clamp(26px, 6vw, 48px);
+            border-radius: 24px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(21, 55, 85, .14);
             text-align: center;
         }
-        .header h1 { font-size: 1.8em; margin-bottom: 8px; }
-        .header p { font-size: 1em; opacity: 0.9; }
-        .content { padding: 30px; }
-        .form-group { margin-bottom: 20px; }
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            color: #333;
-            font-weight: 600;
-            font-size: 0.95em;
-        }
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-size: 1em;
-            transition: border-color 0.3s;
-        }
-        .form-group input:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-        .form-group textarea { resize: vertical; min-height: 80px; }
-        .upload-documento {
-            background: #fff8e1;
-            border: 2px dashed #d69e2e;
-            border-radius: 12px;
-            padding: 16px;
-        }
-        .upload-documento label { color: #7a5600; font-size: 1em; }
-        .upload-documento input[type="file"] {
-            background: white;
-            border: 1px solid #e5c36e;
-            padding: 10px;
-            cursor: pointer;
-        }
-        .btn {
-            display: inline-block;
-            padding: 14px 28px;
-            border: none;
-            border-radius: 10px;
-            font-size: 1em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-            width: 100%;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102,126,234,0.4); }
-        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-        .btn-secondary {
-            background: #f0f0f0;
-            color: #333;
-            margin-top: 10px;
-        }
-        .btn-secondary:hover { background: #e0e0e0; }
-        .btn-voltar {
+        .badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 10px 20px;
-            background: white;
-            color: #667eea;
-            border: 2px solid #667eea;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-bottom: 20px;
-            font-size: 0.9em;
-            text-decoration: none;
-        }
-        .btn-voltar:hover { background: #667eea; color: white; }
-
-        /* Info card */
-        .info-card {
-            background: #f8f9ff;
-            border: 2px solid #e0e5ff;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-        .info-card h3 { color: #667eea; margin-bottom: 12px; font-size: 1.1em; }
-        .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
-        .info-row:last-child { border-bottom: none; }
-        .info-label { color: #666; font-size: 0.9em; }
-        .info-value { color: #333; font-weight: 600; font-size: 0.9em; }
-
-        /* Alertas */
-        .alerta {
-            padding: 14px 18px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            font-size: 0.9em;
-            line-height: 1.5;
-        }
-        .alerta-info { background: #e8f4fd; border: 1px solid #b8daff; color: #0c5460; }
-        .alerta-aviso { background: #fff3cd; border: 1px solid #ffc107; color: #856404; }
-        .alerta-sucesso { background: #d4edda; border: 1px solid #28a745; color: #155724; }
-        .alerta-erro { background: #f8d7da; border: 1px solid #dc3545; color: #721c24; }
-
-        /* Badge tipo */
-        .badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8em;
-            font-weight: 600;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: #fff4d8;
+            color: #805800;
+            font-size: .82rem;
+            font-weight: 800;
             text-transform: uppercase;
+            letter-spacing: .05em;
         }
-        .badge-preventiva { background: #e8f4fd; color: #0c5460; }
-        .badge-falta { background: #fff3cd; color: #856404; }
-
-        /* Etapas */
-        .etapa { display: none; }
-        .etapa.ativa { display: block; }
-
-        /* Modal */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .modal-overlay.ativo { display: flex; }
-        .modal-card {
-            background: white;
-            border-radius: 16px;
-            padding: 30px;
-            max-width: 450px;
-            width: 100%;
-            text-align: center;
-        }
-        .modal-card h3 { margin-bottom: 12px; color: #333; }
-        .modal-card p { color: #666; margin-bottom: 20px; line-height: 1.5; }
-        .modal-btns { display: flex; gap: 10px; }
-        .modal-btns .btn { flex: 1; }
-
-        /* Aviso e aceite inicial da remarcação */
-        body.termos-pendentes { overflow: hidden; }
-        .termos-remarcacao-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 2000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        h1 { margin: 20px 0 14px; color: #0f4c81; font-size: clamp(1.65rem, 5vw, 2.25rem); line-height: 1.2; }
+        p { margin: 0 auto 16px; max-width: 540px; color: #4b5563; font-size: 1.04rem; line-height: 1.65; }
+        .notice {
+            margin: 24px 0;
             padding: 18px;
-            background: rgba(18, 35, 64, 0.72);
-            backdrop-filter: blur(3px);
-        }
-        .termos-remarcacao-overlay.oculto { display: none; }
-        .termos-remarcacao-card {
-            width: min(100%, 650px);
-            max-height: calc(100dvh - 36px);
-            overflow-y: auto;
-            background: #fff;
-            border-radius: 20px;
-            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.32);
-            border-top: 6px solid #667eea;
-        }
-        .termos-remarcacao-topo {
-            padding: 24px 28px 14px;
-            color: #2f3c77;
-        }
-        .termos-remarcacao-topo h2 { font-size: 1.35em; margin-bottom: 8px; }
-        .termos-remarcacao-topo p { color: #5d6472; line-height: 1.55; font-size: 0.94em; }
-        .termos-remarcacao-corpo { padding: 4px 28px 26px; }
-        .termos-remarcacao-corpo p { color: #424750; line-height: 1.58; margin: 0 0 13px; font-size: 0.94em; }
-        .termos-remarcacao-destaque {
-            margin: 18px 0;
-            padding: 15px 16px;
-            border: 1px solid #efb846;
+            border-left: 4px solid #1f7a4d;
             border-radius: 12px;
-            background: #fff6dd;
-            color: #6d5000;
-            font-size: 0.93em;
-            line-height: 1.5;
+            background: #f0faf4;
+            text-align: left;
+            line-height: 1.6;
         }
-        .termos-remarcacao-destaque a { color: #5f449b; font-weight: 700; word-break: break-word; }
-        .termos-remarcacao-aceite {
-            margin-top: 18px;
-            padding-top: 18px;
-            border-top: 1px solid #e8e8e8;
+        .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+        a.button {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 12px;
+            background: #0f4c81;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
         }
-        .termos-remarcacao-aceite .btn { margin-top: 12px; }
-
-        /* Regras */
-        .regras-box {
-            background: #f0f4ff;
-            border-left: 4px solid #667eea;
-            padding: 15px 18px;
-            border-radius: 0 10px 10px 0;
-            margin-bottom: 20px;
-        }
-        .regras-box h4 { color: #667eea; margin-bottom: 8px; font-size: 0.95em; }
-        .regras-box ul { padding-left: 18px; color: #555; font-size: 0.88em; line-height: 1.8; }
-
-        @media (max-width: 600px) {
-            body { padding: 10px; }
-            .header { padding: 25px 20px; }
-            .header h1 { font-size: 1.4em; }
-            .content { padding: 20px; }
-            .info-row { flex-direction: column; gap: 2px; }
-            .modal-btns { flex-direction: column; }
-            .termos-remarcacao-topo { padding: 20px 20px 10px; }
-            .termos-remarcacao-corpo { padding: 4px 20px 22px; }
-            .termos-remarcacao-topo h2 { font-size: 1.18em; }
-        }
+        a.button.secondary { background: #eaf2f8; color: #0f4c81; }
+        a.button:hover { filter: brightness(.94); }
+        footer { margin-top: 30px; color: #667085; font-size: .86rem; }
     </style>
 </head>
-<body class="termos-pendentes">
-    <!-- Aviso obrigatório: não possui botão X para garantir a leitura antes do formulário. -->
-    <div id="termosRemarcacao" class="termos-remarcacao-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloTermosRemarcacao">
-        <div class="termos-remarcacao-card">
-            <div class="termos-remarcacao-topo">
-                <h2 id="tituloTermosRemarcacao">Solicitação de Remarcação de Consulta</h2>
-                <p>Leia atentamente as condições de utilização deste canal antes de continuar.</p>
-            </div>
-            <div class="termos-remarcacao-corpo">
-                <p>Este canal é destinado exclusivamente a pacientes que já possuem cadastro ativo na fila de atendimento odontológico do Município de Japeri.</p>
-                <p>A solicitação poderá ser utilizada quando o paciente já estiver agendado e, por motivo justificado, não puder comparecer na data marcada. Nessa situação, o pedido deve ser encaminhado com <strong>antecedência mínima de 24 horas</strong>, conforme as orientações desta página.</p>
-                <p>Também poderá ser utilizada após uma ausência, desde que a solicitação seja realizada dentro do prazo informado nos avisos de remarcação e acompanhada de documento que justifique a falta. Solicitações sem justificativa documental poderão ser negadas.</p>
-                <p>Poderão ainda ser avaliadas solicitações de atendimento em outra unidade, quando houver disponibilidade de vaga ou fila em posto diferente daquele inicialmente escolhido pelo paciente.</p>
-                <p>O envio da solicitação não representa confirmação imediata de nova data. Guarde o protocolo; após a análise, a equipe poderá entrar em contato pelos dados informados no formulário.</p>
-                <p>Quando a justificativa for aceita e houver possibilidade de remarcação, a equipe poderá encaminhar a nova data diretamente pelo WhatsApp informado.</p>
-                <div class="termos-remarcacao-destaque">
-                    <strong>Atenção:</strong> este formulário deve ser utilizado somente para remarcações por impossibilidade de comparecimento, ausência justificada ou pedido de mudança para outra unidade com disponibilidade. Para dúvidas, informações gerais, reclamações, sugestões, atualização cadastral ou qualquer outro assunto, envie e-mail para <a href="mailto:odontologiajaperi@gmail.com">odontologiajaperi@gmail.com</a>.
-                </div>
-                <div class="termos-remarcacao-aceite">
-                    <p><strong>Ao selecionar “Li e estou ciente”, declaro que li e compreendi as condições para solicitação de remarcação.</strong></p>
-                    <button type="button" class="btn btn-primary" onclick="aceitarTermosRemarcacao()">Li e estou ciente</button>
-                </div>
-            </div>
+<body>
+    <main>
+        <div class="badge">Serviço desativado</div>
+        <h1>Solicitação de remarcação pelo site encerrada</h1>
+        <p>Este formulário não está mais recebendo solicitações de remarcação.</p>
+        <div class="notice">
+            Para orientação sobre uma consulta já agendada, procure diretamente a unidade odontológica onde a consulta foi marcada. Os pedidos enviados anteriormente foram mantidos e não foram apagados.
         </div>
-    </div>
-
-    <div class="container">
-        <div class="header">
-            <h1>📋 Solicitar Remarcação</h1>
-            <p>Remarque sua consulta odontológica de forma rápida e segura</p>
+        <div class="actions">
+            <a class="button" href="unidades.html">Ver unidades odontológicas</a>
+            <a class="button secondary" href="avisos.html">Voltar aos avisos</a>
+            <a class="button secondary" href="index.html">Página inicial</a>
         </div>
-
-        <div class="content">
-            <a href="index.html" class="btn-voltar">← Voltar ao Início</a>
-
-            <!-- ETAPA 1: Busca por CPF -->
-            <div id="etapa1" class="etapa ativa">
-                <div class="regras-box">
-                    <h4>Como funciona a remarcação?</h4>
-                    <ul>
-                        <li><strong>Consulta agendada:</strong> Solicite até 24h antes e entraremos em contato em até 3 dias úteis com a nova data.</li>
-                        <li><strong>Falta à consulta:</strong> Solicite em até 7 dias após a falta para ser remarcado.</li>
-                        <li>Cada paciente pode remarcar no máximo 2 vezes.</li>
-                    </ul>
-                </div>
-
-                <div class="form-group">
-                    <label for="cpf">Informe seu CPF <span style="color:red">*</span></label>
-                    <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="emailContato">E-mail para contato <span style="color:red">*</span></label>
-                    <input type="email" id="emailContato" placeholder="seuemail@exemplo.com" maxlength="120" autocomplete="email" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="telefoneContato">Telefone / WhatsApp para contato <span style="color:red">*</span></label>
-                    <input type="tel" id="telefoneContato" placeholder="(21) 99999-9999" maxlength="15" inputmode="tel" autocomplete="tel" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="dataConsultaInformada">Data da consulta agendada <span style="color:red">*</span></label>
-                    <input type="date" id="dataConsultaInformada" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="unidadeInformada">Unidade onde a consulta está agendada <span style="color:red">*</span></label>
-                    <input type="text" id="unidadeInformada" placeholder="Informe o nome da unidade do agendamento" maxlength="160" autocomplete="off" required>
-                    <small style="display:block;margin-top:7px;color:#666;line-height:1.4;">Informe a unidade da consulta que deseja remarcar, mesmo que ela não esteja recebendo novos cadastros.</small>
-                </div>
-
-                <div class="form-group">
-                    <label for="motivo">Motivo da remarcação <span style="color:red">*</span></label>
-                    <textarea id="motivo" placeholder="Explique brevemente o motivo da solicitação..." maxlength="200" required></textarea>
-                </div>
-
-                <div class="form-group upload-documento">
-                    <label for="documentoJustificativa">📎 Anexar foto ou PDF da justificativa <span style="color:#856404">(obrigatório somente em caso de falta)</span></label>
-                    <input type="file" id="documentoJustificativa" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" aria-describedby="ajudaDocumento">
-                    <small id="ajudaDocumento" style="display:block; margin-top:7px; color:#664d03; line-height:1.45;">Selecione uma foto legível ou PDF do atestado, declaração de trabalho, boletim de ocorrência ou outro comprovante. Tamanho máximo: 5 MB.</small>
-                </div>
-
-                <div class="alerta alerta-aviso">
-                    <strong>⚠️ Atenção:</strong> A solicitação de remarcação por falta somente será aprovada mediante apresentação de documento que justifique a ausência (atestado médico, declaração de trabalho, boletim de ocorrência ou outro comprovante). Solicitações sem justificativa documental serão <strong>negadas</strong>.
-                </div>
-
-                <div class="alerta alerta-info">
-                    <strong>Importante:</strong> Confira a data e a unidade da sua consulta. A equipe verificará os dados após o envio, sem revelar outros cadastros nesta página.
-                </div>
-
-                <div id="recaptcha-container" class="form-group" style="display:flex;justify-content:center;">
-                    <div class="g-recaptcha" data-sitekey="6LegHiEsAAAAALVoosndWQ5OUOi4rQtgsgyfy0YE"></div>
-                </div>
-
-                <div id="mensagem-erro" class="alerta alerta-erro" style="display:none;"></div>
-
-                <button id="btnBuscar" class="btn btn-primary" onclick="buscarAgendamento()">Conferir dados e continuar</button>
-            </div>
-
-            <!-- ETAPA 2: Confirmação -->
-            <div id="etapa2" class="etapa">
-                <div class="info-card">
-                    <h3>Confira os dados informados</h3>
-                    <div class="info-row">
-                        <span class="info-label">Situação:</span>
-                        <span class="info-value" id="info-situacao"></span>
-                    </div>
-                    <div class="info-row" id="linhaNome" style="display:none;">
-                        <span class="info-label">Nome:</span>
-                        <span class="info-value" id="info-nome"></span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Unidade informada por você:</span>
-                        <span class="info-value" id="info-unidade-informada"></span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Data informada por você:</span>
-                        <span class="info-value" id="info-data-informada"></span>
-                    </div>
-                    <div class="info-row" id="linhaUnidade" style="display:none;">
-                        <span class="info-label">Unidade localizada no cadastro:</span>
-                        <span class="info-value" id="info-unidade"></span>
-                    </div>
-                    <div class="info-row" id="linhaData" style="display:none;">
-                        <span class="info-label">Data localizada no cadastro:</span>
-                        <span class="info-value" id="info-data"></span>
-                    </div>
-                    <div class="info-row" id="linhaTipo" style="display:none;">
-                        <span class="info-label">Tipo identificado:</span>
-                        <span id="info-tipo"></span>
-                    </div>
-                </div>
-
-                <div id="alerta-tipo" class="alerta alerta-info"></div>
-                <div id="alerta-divergencia" class="alerta alerta-aviso" style="display:none;"></div>
-
-                <button class="btn btn-primary" onclick="confirmarRemarcacao()">Confirmar Solicitação de Remarcação</button>
-                <button class="btn btn-secondary" onclick="voltarEtapa1()">← Voltar</button>
-            </div>
-
-            <!-- ETAPA 3: Sucesso -->
-            <div id="etapa3" class="etapa">
-                <div style="text-align:center; padding: 20px 0;">
-                    <div style="font-size:4em; margin-bottom:15px;">✅</div>
-                    <h2 style="color:#28a745; margin-bottom:12px;">Solicitação Registrada!</h2>
-                    <p style="color:#555; line-height:1.6; margin-bottom:20px;" id="msg-sucesso">
-                        Sua solicitação foi recebida para análise. Guarde o protocolo; a equipe poderá entrar em contato pelo telefone ou e-mail informado.
-                    </p>
-                    <div class="info-card" style="text-align:center;">
-                        <h3>Guarde seu protocolo de remarcação</h3>
-                        <strong id="protocoloRemarcacao" style="display:block;overflow-wrap:anywhere;font-size:1.35em;margin-bottom:12px;"></strong>
-                        <button type="button" class="btn btn-secondary" onclick="copiarProtocoloRemarcacao()">Copiar protocolo</button>
-                        <small id="retornoCopiaProtocolo" role="status" style="display:block;margin-top:8px;"></small>
-                    </div>
-                </div>
-
-                <div class="alerta alerta-info">
-                    <strong>Importante:</strong> Mantenha seu telefone atualizado e fique atento às ligações. Caso não consigamos contato, a remarcação será processada mesmo assim.
-                </div>
-
-                <a href="index.html" class="btn btn-primary" style="display:block; text-decoration:none; margin-top:20px;">Voltar ao Início</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal de confirmação -->
-    <div id="modalConfirmacao" class="modal-overlay">
-        <div class="modal-card">
-            <h3>Confirmar Remarcação?</h3>
-            <p>Ao confirmar, sua solicitação será registrada e nossa equipe entrará em contato em até 3 dias úteis.</p>
-            <div class="modal-btns">
-                <button class="btn btn-secondary" onclick="fecharModal()">Cancelar</button>
-                <button class="btn btn-primary" id="btnConfirmarModal" onclick="enviarSolicitacao()">Confirmar</button>
-            </div>
-        </div>
-    </div>
-
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SUPABASE_URL = 'https://uakhmgoxgyklggsvtwdf.supabase.co';
-        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVha2htZ294Z3lrbGdnc3Z0d2RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ1OTE0NzcsImV4cCI6MjA3OTk1MTQ3N30.6iCUHePtVlmq8De9oBl4Zw5CBU4Zai7P3xLpi7cYkDo';
-        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-        let dadosPaciente = null;
-
-        function aceitarTermosRemarcacao() {
-            document.getElementById('termosRemarcacao').classList.add('oculto');
-            document.body.classList.remove('termos-pendentes');
-            document.getElementById('cpf').focus();
-        }
-
-        // Máscaras de CPF e telefone
-        document.getElementById('cpf').addEventListener('input', function(e) {
-            let v = e.target.value.replace(/\D/g, '');
-            if (v.length > 11) v = v.slice(0, 11);
-            if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
-            else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
-            else if (v.length > 3) v = v.replace(/(\d{3})(\d{1,3})/, '$1.$2');
-            e.target.value = v;
-        });
-
-        document.getElementById('telefoneContato').addEventListener('input', function(e) {
-            let v = e.target.value.replace(/\D/g, '').slice(0, 11);
-            if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{1,4})/, '($1) $2-$3');
-            else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{1,4})/, '($1) $2-$3');
-            else if (v.length > 2) v = v.replace(/(\d{2})(\d{1,5})/, '($1) $2');
-            e.target.value = v;
-        });
-
-        function mostrarErro(msg) {
-            const el = document.getElementById('mensagem-erro');
-            el.textContent = msg;
-            el.style.display = 'block';
-        }
-
-        function esconderErro() {
-            document.getElementById('mensagem-erro').style.display = 'none';
-        }
-
-        function irParaEtapa(num) {
-            document.querySelectorAll('.etapa').forEach(e => e.classList.remove('ativa'));
-            document.getElementById('etapa' + num).classList.add('ativa');
-        }
-
-        function voltarEtapa1() {
-            dadosPaciente = null;
-            irParaEtapa(1);
-        }
-
-        function formatarData(dataStr) {
-            if (!dataStr) return 'Não definida';
-            const partes = String(dataStr).slice(0, 10).split('-');
-            if (partes.length !== 3) return String(dataStr);
-            return partes[2] + '/' + partes[1] + '/' + partes[0];
-        }
-
-        function dataConsultaValida(valor) {
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(valor)) return false;
-            const data = new Date(`${valor}T12:00:00Z`);
-            return !Number.isNaN(data.getTime()) && data.toISOString().slice(0, 10) === valor;
-        }
-
-        function unidadeComparavel(valor) {
-            return String(valor || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .trim().replace(/\s+/g, ' ').toLocaleLowerCase('pt-BR');
-        }
-
-        async function buscarAgendamento() {
-            esconderErro();
-            const cpf = document.getElementById('cpf').value.replace(/\D/g, '');
-            const email = document.getElementById('emailContato').value.trim().toLowerCase();
-            const telefone = document.getElementById('telefoneContato').value.replace(/\D/g, '');
-            const dataConsultaInformada = document.getElementById('dataConsultaInformada').value;
-            const unidadeInformada = document.getElementById('unidadeInformada').value.trim();
-            const motivo = document.getElementById('motivo').value.trim();
-            const documento = document.getElementById('documentoJustificativa').files[0] || null;
-
-            if (!dataConsultaValida(dataConsultaInformada)) {
-                mostrarErro('Informe uma data válida para a consulta que deseja remarcar.');
-                return;
-            }
-            if (!unidadeInformada || unidadeInformada.length > 160) {
-                mostrarErro('Informe o nome da unidade onde a consulta está agendada.');
-                return;
-            }
-            if (!motivo) {
-                mostrarErro('Por favor, informe o motivo da remarcação.');
-                return;
-            }
-
-            if (documento) {
-                const formatosPermitidos = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'application/pdf'];
-                if (!formatosPermitidos.includes(documento.type)) {
-                    mostrarErro('Envie apenas foto nos formatos JPG, PNG, WEBP, HEIC ou um arquivo PDF.');
-                    return;
-                }
-                if (documento.size > 5 * 1024 * 1024) {
-                    mostrarErro('O documento deve ter no máximo 5 MB.');
-                    return;
-                }
-            }
-
-            if (cpf.length !== 11) {
-                mostrarErro('Por favor, informe um CPF válido com 11 dígitos.');
-                return;
-            }
-            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-                mostrarErro('Por favor, informe um e-mail de contato válido.');
-                return;
-            }
-            if (telefone.length < 10 || telefone.length > 11) {
-                mostrarErro('Por favor, informe um telefone de contato válido com DDD.');
-                return;
-            }
-            if (typeof grecaptcha === 'undefined' || !grecaptcha.getResponse()) {
-                mostrarErro('Por favor, confirme que você não é um robô.');
-                return;
-            }
-
-            // A checagem de CPF, data e unidade ocorre no servidor ao registrar o pedido.
-            // Não consulte nem apresente nome/agendamento de terceiros por CPF no navegador.
-            dadosPaciente = { cpf, email, telefone, motivo, documento, dataConsultaInformada, unidadeInformada };
-            document.getElementById('info-situacao').textContent = 'Pedido ainda não enviado';
-            document.getElementById('linhaNome').style.display = 'none';
-            document.getElementById('linhaUnidade').style.display = 'none';
-            document.getElementById('linhaData').style.display = 'none';
-            document.getElementById('linhaTipo').style.display = 'none';
-            document.getElementById('alerta-divergencia').style.display = 'none';
-            document.getElementById('info-unidade-informada').textContent = unidadeInformada;
-            document.getElementById('info-data-informada').textContent = formatarData(dataConsultaInformada);
-            document.getElementById('alerta-tipo').className = 'alerta alerta-info';
-            document.getElementById('alerta-tipo').textContent = 'A equipe conferirá seu cadastro e os dados da consulta após o envio. Este pedido não confirma uma nova data.';
-            irParaEtapa(2);
-        }
-
-        function confirmarRemarcacao() {
-            if (!dadosPaciente) {
-                voltarEtapa1();
-                mostrarErro('Confira os dados da consulta antes de enviar a solicitação.');
-                return;
-            }
-            document.getElementById('modalConfirmacao').classList.add('ativo');
-        }
-
-        function nomeSeguroArquivo(nome) {
-            const extensao = (nome.split('.').pop() || 'arquivo').toLowerCase().replace(/[^a-z0-9]/g, '');
-            return extensao || 'arquivo';
-        }
-
-        async function enviarDocumentoJustificativa(solicitacaoId, arquivo) {
-            if (!arquivo) return { sucesso: true };
-
-            const caminho = `solicitacoes/${solicitacaoId}/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${nomeSeguroArquivo(arquivo.name)}`;
-            const { error: erroUpload } = await supabaseClient.storage
-                .from('documentos-remarcacao')
-                .upload(caminho, arquivo, { contentType: arquivo.type, upsert: false });
-
-            if (erroUpload) throw erroUpload;
-
-            const { data: vinculo, error: erroVinculo } = await supabaseClient.rpc('vincular_documento_remarcacao', {
-                p_solicitacao_id: solicitacaoId,
-                p_documento_path: caminho,
-                p_documento_nome: arquivo.name,
-                p_documento_mime: arquivo.type,
-                p_documento_tamanho: arquivo.size
-            });
-
-            if (erroVinculo || !vinculo || !vinculo.sucesso) {
-                throw erroVinculo || new Error(vinculo ? vinculo.mensagem : 'Não foi possível vincular o documento.');
-            }
-
-            return { sucesso: true };
-        }
-
-        function fecharModal() {
-            document.getElementById('modalConfirmacao').classList.remove('ativo');
-        }
-
-        async function copiarProtocoloRemarcacao() {
-            const protocolo = document.getElementById('protocoloRemarcacao').textContent;
-            const retorno = document.getElementById('retornoCopiaProtocolo');
-            if (!protocolo) return;
-            try {
-                await navigator.clipboard.writeText(protocolo);
-                retorno.textContent = 'Protocolo copiado. Guarde-o em local seguro.';
-            } catch (_) {
-                retorno.textContent = 'Não foi possível copiar automaticamente. Selecione o protocolo acima e copie manualmente.';
-            }
-        }
-
-        async function enviarSolicitacao() {
-            const btnModal = document.getElementById('btnConfirmarModal');
-            btnModal.disabled = true;
-            btnModal.textContent = 'Enviando...';
-
-            try {
-                const { data, error } = await supabaseClient.rpc('solicitar_remarcacao', {
-                    p_cpf: dadosPaciente.cpf,
-                    p_email_contato: dadosPaciente.email,
-                    p_telefone_contato: dadosPaciente.telefone,
-                    p_motivo: dadosPaciente.motivo || null,
-                    p_data_consulta_informada: dadosPaciente.dataConsultaInformada,
-                    p_unidade_informada: dadosPaciente.unidadeInformada
-                });
-
-                if (error) throw error;
-
-                if (data && data.sucesso) {
-                    let mensagemDocumento = '';
-                    if (dadosPaciente.documento) {
-                        try {
-                            btnModal.textContent = 'Anexando documento...';
-                            await enviarDocumentoJustificativa(data.solicitacao_id, dadosPaciente.documento);
-                            mensagemDocumento = '<br><br><strong>Documento de justificativa recebido com sucesso.</strong>';
-                        } catch (erroDocumento) {
-                            console.error('Erro ao anexar documento:', erroDocumento);
-                            mensagemDocumento = '<br><br><strong>A solicitação foi registrada, mas não foi possível anexar o documento.</strong> Guarde o comprovante e apresente-o à equipe quando ela entrar em contato.';
-                        }
-                    }
-                    fecharModal();
-                    document.getElementById('msg-sucesso').innerHTML =
-                        'Sua solicitação foi recebida para análise e ainda não foi aprovada. Guarde o protocolo; a equipe poderá entrar em contato pelo telefone ou e-mail informado.' + mensagemDocumento;
-                    document.getElementById('protocoloRemarcacao').textContent = data.protocolo || data.solicitacao_id || '';
-                    if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
-                    irParaEtapa(3);
-                } else {
-                    fecharModal();
-                    mostrarErro(data ? data.mensagem : 'Erro desconhecido ao processar a solicitação.');
-                    irParaEtapa(1);
-                }
-            } catch (err) {
-                fecharModal();
-                mostrarErro('Ocorreu um erro ao enviar sua solicitação. Tente novamente em alguns instantes.');
-                irParaEtapa(1);
-                console.error(err);
-            }
-
-            btnModal.disabled = false;
-            btnModal.textContent = 'Confirmar';
-        }
-
-        // Rastreamento de acessos
-        (async function() {
-            try {
-                await supabaseClient.rpc('registrar_acesso', {
-                    p_pagina: 'remarcar.html',
-                    p_referrer: document.referrer || null,
-                    p_user_agent: navigator.userAgent || null
-                });
-            } catch(e) {}
-        })();
-    </script>
+        <footer>Saúde Bucal de Japeri</footer>
+    </main>
 </body>
 </html>
