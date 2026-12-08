@@ -755,6 +755,70 @@
                     </div>
                 </div>
 
+                <!-- Questionário de Saúde Bucal -->
+                <fieldset class="form-group" style="background: #f7f9ff; padding: 20px; border-radius: 12px; border: 2px solid #667eea;">
+                    <legend style="padding: 0 8px; color: #4f46b5; font-weight: 800; font-size: 1.15em;">Questionário de Saúde Bucal</legend>
+                    <p style="margin: 0 0 18px; color: #555; font-size: 0.9em; line-height: 1.5;">Responda às perguntas abaixo para ajudar a equipe a entender melhor sua necessidade de atendimento.</p>
+
+                    <div class="form-group">
+                        <label>1. Possui dor espontânea, recorrente ou persistente? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q1_dor_espontanea" value="true" required> Sim</label>
+                            <label><input type="radio" name="q1_dor_espontanea" value="false" required> Não</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>2. Tem alguma limitação para se alimentar ou mastigar? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q2_limitacao_alimentar_mastigacao" value="true" required> Sim</label>
+                            <label><input type="radio" name="q2_limitacao_alimentar_mastigacao" value="false" required> Não</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>3. Possui aumento de volume facial em razão de algum dente? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q3_aumento_volume_facial" value="true" required> Sim</label>
+                            <label><input type="radio" name="q3_aumento_volume_facial" value="false" required> Não</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>4. Teve febre de origem dentária nas últimas 48 horas? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q4_febre_origem_dentaria_48h" value="true" required> Sim</label>
+                            <label><input type="radio" name="q4_febre_origem_dentaria_48h" value="false" required> Não</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>5. Está atualmente com algum dente quebrado? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q5_dente_quebrado" value="true" required> Sim</label>
+                            <label><input type="radio" name="q5_dente_quebrado" value="false" required> Não</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>6. Tem algum dente aberto? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q6_dente_aberto" value="true" required> Sim</label>
+                            <label><input type="radio" name="q6_dente_aberto" value="false" required> Não</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>9. Possui alguma necessidade especial comprovada por laudo médico? <span class="required">*</span></label>
+                        <p style="margin: 0 0 8px; color: #666; font-size: 0.85em;">Exemplos: TEA, Síndrome de Down, mobilidade reduzida, entre outras.</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q9_necessidade_especial_laudo" value="true" required> Sim</label>
+                            <label><input type="radio" name="q9_necessidade_especial_laudo" value="false" required> Não</label>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>10. Está ou começará tratamento médico que necessite de adequação do meio bucal? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q10_tratamento_medico_adequacao_bucal" value="true" required> Sim</label>
+                            <label><input type="radio" name="q10_tratamento_medico_adequacao_bucal" value="false" required> Não</label>
+                        </div>
+                    </div>
+                </fieldset>
+
                 <div class="form-group">
                     <label>Principal Queixa de Saúde Bucal <span class="required">*</span></label>
                     <textarea name="queixa_principal" required></textarea>
@@ -1108,19 +1172,14 @@
 
         function solicitarConfirmacaoFaixaEtaria(idade) {
             const eCrianca = idade <= 10;
-            const eIdoso = idade >= 60;
-            if (!eCrianca && !eIdoso) return Promise.resolve(true);
+            if (!eCrianca) return Promise.resolve(true);
 
             return new Promise(resolve => {
                 const modalAnterior = document.getElementById('modal-faixa-etaria');
                 if (modalAnterior) modalAnterior.remove();
 
-                const titulo = eCrianca
-                    ? 'Atenção: fila de Odontopediatria'
-                    : 'Atenção: atendimento para 60 anos ou mais';
-                const mensagem = eCrianca
-                    ? 'Crianças de até 10 anos também podem ser cadastradas diretamente na unidade. Existe uma aba específica de Odontopediatria, aberta na segunda semana de cada mês, exceto em julho e dezembro, e seu uso é recomendado. O tempo de espera não muda entre o cadastro pelo site e o atendimento direto na unidade. Deseja continuar pela fila normal?'
-                    : 'Pessoas com 60 anos ou mais também podem fazer o cadastro diretamente na unidade. Se você continuar pelo site, o tempo de espera pode sofrer maior variação. Deseja continuar mesmo assim?';
+                const titulo = 'Atenção: fila de Odontopediatria';
+                const mensagem = 'Crianças de até 10 anos também podem ser cadastradas diretamente na unidade. Existe uma aba específica de Odontopediatria, aberta na segunda semana de cada mês, exceto em julho e dezembro, e seu uso é recomendado. O tempo de espera não muda entre o cadastro pelo site e o atendimento direto na unidade. Deseja continuar pela fila normal?';
 
                 const modal = document.createElement('div');
                 modal.id = 'modal-faixa-etaria';
@@ -1151,6 +1210,81 @@
                 });
             });
         }
+
+        let prioridadeAceitaChave = '';
+        let prioridadeModalEmExibicao = false;
+
+        function obterPrioridadesAtuais() {
+            const prioridades = [];
+            const idade = calcularIdade(dataHidden?.value);
+            if (idade !== null && idade >= 60) prioridades.push('60+');
+            if (document.getElementById('checkbox_gestante')?.checked) prioridades.push('gestante');
+            if (document.querySelector('input[name="q9_necessidade_especial_laudo"]:checked')?.value === 'true') {
+                prioridades.push('necessidade-especial');
+            }
+            return prioridades;
+        }
+
+        function solicitarConfirmacaoPrioridade() {
+            const prioridades = obterPrioridadesAtuais();
+            if (!prioridades.length) {
+                prioridadeAceitaChave = '';
+                return Promise.resolve(true);
+            }
+
+            const chave = prioridades.join('|');
+            if (chave === prioridadeAceitaChave) return Promise.resolve(true);
+            if (prioridadeModalEmExibicao) return Promise.resolve(false);
+
+            prioridadeModalEmExibicao = true;
+            return new Promise(resolve => {
+                const modalAnterior = document.getElementById('modal-prioridade');
+                if (modalAnterior) modalAnterior.remove();
+
+                const modal = document.createElement('div');
+                modal.id = 'modal-prioridade';
+                modal.className = 'modal-overlay show';
+                modal.setAttribute('role', 'dialog');
+                modal.setAttribute('aria-modal', 'true');
+                modal.setAttribute('aria-labelledby', 'modal-prioridade-titulo');
+                modal.innerHTML = `
+                    <div class="modal info">
+                        <div class="modal-icon">⚠️</div>
+                        <h2 id="modal-prioridade-titulo">Caro paciente,</h2>
+                        <p style="white-space: pre-line; text-align: left;">Seu agendamento pode ser realizado diretamente na unidade de referência por se tratar de atendimento prioritário. Deseja seguir com o preenchimento por aqui e entrar na fila de espera geral?</p>
+                        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                            <button type="button" class="modal-btn" data-acao="nao" style="background:#6c757d;color:white;">NÃO</button>
+                            <button type="button" class="modal-btn info" data-acao="sim">SIM</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+
+                const concluir = continuar => {
+                    prioridadeModalEmExibicao = false;
+                    modal.remove();
+                    if (continuar) prioridadeAceitaChave = chave;
+                    resolve(continuar);
+                };
+
+                modal.querySelector('[data-acao="nao"]').addEventListener('click', () => concluir(false));
+                modal.querySelector('[data-acao="sim"]').addEventListener('click', () => concluir(true));
+                modal.addEventListener('click', event => {
+                    if (event.target === modal) concluir(false);
+                });
+            });
+        }
+
+        function agendarAvisoPrioridade() {
+            setTimeout(() => solicitarConfirmacaoPrioridade(), 0);
+        }
+
+        diaSelect.addEventListener('change', agendarAvisoPrioridade);
+        mesSelect.addEventListener('change', agendarAvisoPrioridade);
+        anoSelect.addEventListener('change', agendarAvisoPrioridade);
+        document.addEventListener('change', event => {
+            if (event.target.matches('input[name="q9_necessidade_especial_laudo"]')) agendarAvisoPrioridade();
+        });
 
         // Função para mostrar modal
         function formatarCpfMensagem(cpf) {
@@ -1328,13 +1462,18 @@
             let data = {}; // Declarar fora do try para usar no catch
             
             try {
-                // Orientar faixas etárias com fluxo específico antes de finalizar o cadastro
+                // Orientar a fila pediátrica antes de finalizar o cadastro
                 const idadeCadastro = calcularIdade(document.getElementById('data_nascimento_hidden')?.value);
                 const cadastroGestante = document.getElementById('checkbox_gestante')?.checked;
-                if (!cadastroGestante && idadeCadastro !== null) {
+                if (!cadastroGestante && idadeCadastro !== null && idadeCadastro <= 10) {
                     const continuarCadastro = await solicitarConfirmacaoFaixaEtaria(idadeCadastro);
                     if (!continuarCadastro) return;
                 }
+
+                // Pessoas com 60 anos ou mais, gestantes e pessoas com necessidade especial
+                // podem optar pelo atendimento direto na unidade ou pela fila geral.
+                const continuarComoPrioritario = await solicitarConfirmacaoPrioridade();
+                if (!continuarComoPrioritario) return;
 
                 // Verificar se a fila está aberta no momento do envio
                 const { data: configData, error: configError } = await supabaseClient
@@ -1422,6 +1561,20 @@
                     }
                     data[key] = value;
                 }
+
+                const camposQuestionario = [
+                    'q1_dor_espontanea',
+                    'q2_limitacao_alimentar_mastigacao',
+                    'q3_aumento_volume_facial',
+                    'q4_febre_origem_dentaria_48h',
+                    'q5_dente_quebrado',
+                    'q6_dente_aberto',
+                    'q9_necessidade_especial_laudo',
+                    'q10_tratamento_medico_adequacao_bucal'
+                ];
+                camposQuestionario.forEach(campo => {
+                    data[campo] = data[campo] === 'true';
+                });
                 
                 // Limpar máscaras
                 data.celular = data.celular.replace(/\D/g, '');
@@ -1739,6 +1892,7 @@
                 
                 // Mostrar campos de gestante
                 document.getElementById('campos_gestante').style.display = 'block';
+                agendarAvisoPrioridade();
                 
                 // Tornar campos obrigatórios
                 document.getElementById('data_prevista_parto').required = true;
@@ -1800,6 +1954,7 @@
                 document.getElementById('deseja_atendimento_sim').required = false;
                 document.getElementById('deseja_atendimento_nao').required = false;
                 termoGestanteAceito = false;
+                prioridadeAceitaChave = '';
             }
         });
     </script>
